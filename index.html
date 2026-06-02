@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nokia 8110</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scene">
+    <div class="phone-wrap">
+      <div class="phone" id="phone">
+        <!-- Antenna -->
+        <div class="antenna">
+          <div class="antenna-tip"></div>
+        </div>
+
+        <!-- Top section with earpiece -->
+        <div class="top-section">
+          <div class="speaker-grid">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="brand">NOKIA</div>
+        </div>
+
+        <!-- Screen -->
+        <div class="screen-frame">
+          <div class="screen" id="screen">
+            <div class="screen-header">
+              <div class="signal">
+                <span class="bar b1"></span>
+                <span class="bar b2"></span>
+                <span class="bar b3"></span>
+                <span class="bar b4"></span>
+              </div>
+              <div class="operator">Hidden.Games</div>
+              <div class="battery">
+                <span class="bar b1"></span>
+                <span class="bar b2"></span>
+                <span class="bar b3"></span>
+                <span class="bar b4"></span>
+              </div>
+            </div>
+            <div class="screen-body" id="screen-body"></div>
+            <div class="screen-footer" id="screen-footer">
+              <span class="soft-left" id="soft-left">Menü</span>
+              <span class="soft-right" id="soft-right">Namen</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle control area -->
+        <div class="control-area">
+          <div class="soft-row">
+            <button class="key soft" data-key="soft-left" aria-label="Linker Softkey"></button>
+            <button class="key soft" data-key="soft-right" aria-label="Rechter Softkey"></button>
+          </div>
+
+          <div class="dpad">
+            <button class="key dpad-btn dpad-up" data-key="up" aria-label="Hoch">▲</button>
+            <button class="key dpad-btn dpad-left" data-key="left" aria-label="Links">◀</button>
+            <button class="key dpad-btn dpad-ok" data-key="call" aria-label="OK">●</button>
+            <button class="key dpad-btn dpad-right" data-key="right" aria-label="Rechts">▶</button>
+            <button class="key dpad-btn dpad-down" data-key="down" aria-label="Runter">▼</button>
+          </div>
+
+          <div class="call-row">
+            <button class="key call green" data-key="call" aria-label="Anrufen">
+              <span class="phone-icon">📞</span>
+            </button>
+            <button class="key call red" data-key="end" aria-label="Auflegen">
+              <span class="phone-icon">⏻</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Slider cover with numpad -->
+        <div class="slider-cover">
+          <div class="slider-notch"></div>
+          <div class="num-grid">
+            <button class="key num" data-key="1"><span class="big">1</span><span class="small">&nbsp;</span></button>
+            <button class="key num" data-key="2"><span class="big">2</span><span class="small">abc</span></button>
+            <button class="key num" data-key="3"><span class="big">3</span><span class="small">def</span></button>
+
+            <button class="key num" data-key="4"><span class="big">4</span><span class="small">ghi</span></button>
+            <button class="key num" data-key="5"><span class="big">5</span><span class="small">jkl</span></button>
+            <button class="key num" data-key="6"><span class="big">6</span><span class="small">mno</span></button>
+
+            <button class="key num" data-key="7"><span class="big">7</span><span class="small">pqrs</span></button>
+            <button class="key num" data-key="8"><span class="big">8</span><span class="small">tuv</span></button>
+            <button class="key num" data-key="9"><span class="big">9</span><span class="small">wxyz</span></button>
+
+            <button class="key num" data-key="*"><span class="big">*</span><span class="small">+</span></button>
+            <button class="key num" data-key="0"><span class="big">0</span><span class="small">&nbsp;</span></button>
+            <button class="key num" data-key="#"><span class="big">#</span><span class="small">&nbsp;</span></button>
+          </div>
+          <div class="mic-area">
+            <div class="mic"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hint">
+      <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> Navigation · <kbd>Enter</kbd> Auswahl · <kbd>Esc</kbd> Zurück<br>
+      <kbd>0-9</kbd> Eingabe · <kbd>Leertaste</kbd> Anruf
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

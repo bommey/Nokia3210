@@ -1,0 +1,576 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  background: radial-gradient(ellipse at center, #2a3a4a 0%, #0d1520 100%);
+  color: #fff;
+  overflow: auto;
+  user-select: none;
+}
+
+.scene {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  gap: 18px;
+}
+
+.hint {
+  text-align: center;
+  font-size: 12px;
+  opacity: 0.55;
+  line-height: 1.7;
+}
+
+kbd {
+  background: #fff2;
+  border: 1px solid #fff3;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-family: ui-monospace, monospace;
+  font-size: 11px;
+}
+
+/* ============================================
+   PHONE WRAP — leichte Krümmung der "Banane"
+   durch perspectivische Rotation
+   ============================================ */
+.phone-wrap {
+  perspective: 1500px;
+}
+
+/* ============================================
+   NOKIA 8110 — "Banana Phone" (1996)
+   Charakteristisch geschwungen, dunkles Olive,
+   externe Antenne, manueller Slider unten
+   ============================================ */
+.phone {
+  position: relative;
+  width: 230px;
+  padding: 50px 18px 8px;
+  background:
+    linear-gradient(135deg, rgba(255,255,255,0.08) 0%, transparent 40%),
+    linear-gradient(180deg, #2a3220 0%, #1f2718 40%, #1a2014 100%);
+  /* Banana — geschwungen mit asymmetrischen Radien */
+  border-radius: 36% 36% 30% 30% / 14% 14% 8% 8%;
+  box-shadow:
+    inset 0 3px 6px rgba(255, 255, 255, 0.12),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.5),
+    inset 3px 0 6px rgba(0,0,0,0.25),
+    inset -3px 0 6px rgba(0,0,0,0.25),
+    0 24px 50px rgba(0, 0, 0, 0.75),
+    0 10px 20px rgba(0, 0, 0, 0.55);
+  transform: rotateX(8deg);
+  transform-origin: center bottom;
+}
+
+/* External antenna */
+.antenna {
+  position: absolute;
+  top: -38px;
+  left: 28px;
+  width: 14px;
+  height: 48px;
+  background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+  border-radius: 3px 3px 2px 2px;
+  box-shadow:
+    inset -2px 0 3px rgba(0,0,0,0.4),
+    0 1px 2px rgba(0,0,0,0.5);
+}
+
+.antenna::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: -3px;
+  right: -3px;
+  height: 10px;
+  background: linear-gradient(180deg, #1a1a1a 0%, #0c0c0c 100%);
+  border-radius: 2px;
+}
+
+.antenna-tip {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle at 30% 30%, #4a4a4a, #1a1a1a);
+  border-radius: 50%;
+}
+
+/* Top section with speaker + brand */
+.top-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: absolute;
+  top: 14px;
+  left: 22px;
+  right: 22px;
+}
+
+.speaker-grid {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+}
+
+.speaker-grid span {
+  display: block;
+  width: 5px;
+  height: 5px;
+  background: #0a0e06;
+  border-radius: 50%;
+  box-shadow: inset 0 1px 1px rgba(0,0,0,0.7);
+}
+
+.brand {
+  font-family: Arial, sans-serif;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #b8c5a0;
+  opacity: 0.85;
+}
+
+/* ============================================
+   SCREEN — silberner Rahmen wie beim 8110
+   ============================================ */
+.screen-frame {
+  background:
+    linear-gradient(180deg, #d0d4cc 0%, #a8aca0 50%, #80847a 100%);
+  border-radius: 10px;
+  padding: 7px 9px;
+  margin-bottom: 8px;
+  box-shadow:
+    inset 0 1px 2px rgba(255,255,255,0.6),
+    inset 0 -2px 4px rgba(0,0,0,0.4),
+    0 1px 2px rgba(0,0,0,0.6);
+}
+
+.screen {
+  background: linear-gradient(180deg, #a8b89a 0%, #8a9a78 100%);
+  border-radius: 2px;
+  padding: 5px 7px;
+  font-family: 'Courier New', ui-monospace, monospace;
+  color: #1a1f0a;
+  height: 145px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(0,0,0,0.05) 2px,
+    rgba(0,0,0,0.05) 3px
+  );
+  pointer-events: none;
+}
+
+.screen-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9px;
+  font-weight: bold;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(26,31,10,0.25);
+}
+
+.signal, .battery {
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  height: 10px;
+}
+
+.signal .bar, .battery .bar {
+  width: 2px;
+  background: #1a1f0a;
+}
+.signal .b1, .battery .b1 { height: 3px; }
+.signal .b2, .battery .b2 { height: 5px; }
+.signal .b3, .battery .b3 { height: 7px; }
+.signal .b4, .battery .b4 { height: 9px; }
+.battery { flex-direction: row-reverse; }
+
+.operator { font-size: 9px; letter-spacing: 0.5px; }
+
+.screen-body {
+  flex: 1;
+  padding: 3px 1px;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.screen-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  font-weight: bold;
+  padding-top: 3px;
+  border-top: 1px solid rgba(26,31,10,0.25);
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================
+   SCREEN CONTENT
+   ============================================ */
+.menu-list { list-style: none; }
+
+.menu-item {
+  padding: 1px 4px;
+  font-size: 11px;
+}
+
+.menu-item.active {
+  background: #1a1f0a;
+  color: #a8b89a;
+  border-radius: 2px;
+}
+
+.menu-title {
+  text-align: center;
+  font-weight: bold;
+  font-size: 11px;
+  padding-bottom: 2px;
+  border-bottom: 1px dashed rgba(26,31,10,0.4);
+  margin-bottom: 3px;
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 2px;
+  height: 100%;
+}
+
+.icon-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1px solid rgba(26,31,10,0.35);
+  border-radius: 3px;
+  padding: 3px 2px;
+  background: transparent;
+}
+
+.icon-tile.active {
+  background: #1a1f0a;
+  color: #a8b89a;
+  border-color: #1a1f0a;
+}
+
+.icon-tile.locked {
+  position: relative;
+  opacity: 0.45;
+}
+
+.icon-tile.locked.active {
+  opacity: 0.7;
+}
+
+.icon-tile.locked .icon,
+.icon-tile.locked .label {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.lock-badge {
+  position: absolute;
+  top: 1px;
+  right: 2px;
+  font-size: 9px;
+  line-height: 1;
+}
+
+.icon-tile .icon { font-size: 18px; line-height: 1; }
+.icon-tile .label { font-size: 9px; font-weight: bold; letter-spacing: 0.3px; }
+
+.center-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  font-weight: bold;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.big-clock {
+  font-size: 24px;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+}
+
+.date-text { font-size: 10px; }
+
+.input-line {
+  border-bottom: 1px solid #1a1f0a;
+  padding: 2px 4px;
+  min-height: 16px;
+  font-family: 'Courier New', monospace;
+  word-break: break-all;
+}
+
+.cursor {
+  display: inline-block;
+  width: 5px;
+  height: 11px;
+  background: #1a1f0a;
+  animation: blink 1s infinite;
+  vertical-align: middle;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.ringing { animation: ring 0.4s infinite; }
+
+@keyframes ring {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 1px;
+  font-size: 9px;
+  margin-top: 2px;
+}
+
+.cal-cell { text-align: center; padding: 1px 0; line-height: 1.1; min-height: 12px; }
+.cal-head { font-weight: bold; background: #1a1f0a; color: #a8b89a; border-radius: 1px; }
+.cal-cell.today { outline: 1px solid #1a1f0a; border-radius: 1px; font-weight: bold; }
+.cal-cell.cursor-day { background: #1a1f0a; color: #a8b89a; border-radius: 1px; font-weight: bold; }
+.cal-cell.has-event::after { content: '·'; display: block; font-size: 10px; line-height: 0.4; font-weight: bold; }
+
+/* ============================================
+   CONTROL AREA — Softkeys, D-Pad, Call buttons
+   ============================================ */
+.control-area {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.soft-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.dpad {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr 1fr;
+  gap: 2px;
+  width: 110px;
+  margin: 0 auto;
+}
+
+.dpad-up    { grid-column: 2; grid-row: 1; }
+.dpad-left  { grid-column: 1; grid-row: 2; }
+.dpad-ok    { grid-column: 2; grid-row: 2; }
+.dpad-right { grid-column: 3; grid-row: 2; }
+.dpad-down  { grid-column: 2; grid-row: 3; }
+
+.call-row {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* ============================================
+   SLIDER COVER — typischer 8110 Slider
+   ============================================ */
+.slider-cover {
+  position: relative;
+  margin: 4px -8px 0;
+  padding: 14px 12px 16px;
+  background:
+    linear-gradient(180deg, #1f2718 0%, #161c10 50%, #0e1409 100%);
+  border-radius: 10px 10px 50% 50% / 6px 6px 30px 30px;
+  box-shadow:
+    inset 0 2px 4px rgba(255,255,255,0.08),
+    inset 0 -3px 8px rgba(0,0,0,0.5),
+    0 -2px 4px rgba(0,0,0,0.4);
+}
+
+/* Notch / grip on slider */
+.slider-notch {
+  position: absolute;
+  top: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(180deg, #0a0e06 0%, #1a2014 100%);
+  border-radius: 0 0 4px 4px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.6);
+}
+
+.num-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px 6px;
+}
+
+.mic-area {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+}
+
+.mic {
+  width: 32px;
+  height: 4px;
+  background: #0a0e06;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 2px rgba(0,0,0,0.7);
+  opacity: 0.8;
+}
+
+/* ============================================
+   KEYS
+   ============================================ */
+.key {
+  background: linear-gradient(180deg, #4a4540 0%, #2a2620 100%);
+  border: 1px solid #0c0a08;
+  color: #e8e0c8;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    inset 0 -2px 3px rgba(0,0,0,0.4),
+    0 2px 3px rgba(0,0,0,0.5);
+  transition: transform 0.05s, box-shadow 0.05s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+
+.key:active, .key.pressed {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 4px rgba(0,0,0,0.6),
+    0 0 0 rgba(0,0,0,0);
+}
+
+/* Number buttons */
+.key.num {
+  height: 28px;
+  padding: 2px 0;
+  border-radius: 4px;
+}
+
+.key.num .big {
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1;
+  color: #f5ecd0;
+}
+
+.key.num .small {
+  font-size: 7px;
+  line-height: 1;
+  margin-top: 1px;
+  opacity: 0.6;
+  letter-spacing: 0.4px;
+}
+
+/* Soft keys */
+.key.soft {
+  width: 60px;
+  height: 20px;
+  font-size: 8px;
+  border-radius: 3px;
+}
+
+.key.soft::after {
+  content: '';
+  width: 12px;
+  height: 2px;
+  background: #b8c5a0;
+  border-radius: 1px;
+  opacity: 0.75;
+}
+
+/* D-Pad */
+.key.dpad-btn {
+  width: 100%;
+  height: 22px;
+  font-size: 10px;
+  border-radius: 3px;
+  color: #e8e0c8;
+}
+
+.key.dpad-btn.dpad-ok {
+  background: linear-gradient(180deg, #5a5550 0%, #3a3530 100%);
+  font-size: 12px;
+  color: #b8c5a0;
+}
+
+/* Call buttons */
+.key.call {
+  width: 70px;
+  height: 22px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #fff;
+  border-color: #0a0a0a;
+}
+
+.key.call.green {
+  background: linear-gradient(180deg, #5ed25e 0%, #2a8a2a 100%);
+  border-color: #1a5a1a;
+}
+
+.key.call.red {
+  background: linear-gradient(180deg, #e85050 0%, #8a2020 100%);
+  border-color: #5a1010;
+}
+
+.phone-icon { filter: drop-shadow(0 1px 1px rgba(0,0,0,0.3)); }
+
+.phone.shake { animation: shake 0.3s infinite; }
+
+@keyframes shake {
+  0%, 100% { transform: rotateX(8deg) translate(0, 0); }
+  25% { transform: rotateX(8deg) translate(-2px, 1px) rotate(-1deg); }
+  75% { transform: rotateX(8deg) translate(2px, -1px) rotate(1deg); }
+}
