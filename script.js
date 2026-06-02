@@ -6,7 +6,7 @@
 
   // === State ===
   const state = {
-    view: 'idle',
+    view: 'sms-sent',
     menuIndex: 0,
     submenuIndex: 0,
     listIndex: 0,
@@ -271,14 +271,18 @@
       softRight.textContent = 'Zurück';
       return;
     }
-    let html = '<div class="menu-title">Gesendete Nachr.</div><ul class="menu-list">';
+    let html = '<div class="menu-title">Gesendete Nachr.</div><ul class="sms-stream">';
     state.messages.sent.forEach((m, i) => {
-      const cls = i === state.listIndex ? 'menu-item active' : 'menu-item';
-      const preview = m.text.length > 20 ? m.text.slice(0, 20) + '…' : m.text;
-      html += `<li class="${cls}">${i + 1}. ${escapeHtml(preview)}</li>`;
+      const cls = i === state.listIndex ? 'sms-bubble active' : 'sms-bubble';
+      html += `<li class="${cls}">
+        <div class="sms-meta">an ${escapeHtml(m.to)} · ${escapeHtml(m.time)}</div>
+        <div class="sms-text">${escapeHtml(m.text)}</div>
+      </li>`;
     });
     html += '</ul>';
     screenBody.innerHTML = html;
+    const active = screenBody.querySelector('.sms-bubble.active');
+    if (active) active.scrollIntoView({ block: 'nearest' });
     softLeft.textContent = 'Lesen';
     softRight.textContent = 'Zurück';
   }

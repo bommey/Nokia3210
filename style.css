@@ -219,9 +219,25 @@ kbd {
   padding: 3px 1px;
   font-size: 11px;
   line-height: 1.4;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
   position: relative;
   z-index: 1;
+  scrollbar-width: thin;
+  scrollbar-color: #1a1f0a transparent;
+}
+
+.screen-body::-webkit-scrollbar {
+  width: 3px;
+}
+
+.screen-body::-webkit-scrollbar-thumb {
+  background: #1a1f0a;
+  border-radius: 2px;
+}
+
+.screen-body::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .screen-footer {
@@ -259,6 +275,44 @@ kbd {
   padding-bottom: 2px;
   border-bottom: 1px dashed rgba(26,31,10,0.4);
   margin-bottom: 3px;
+  position: sticky;
+  top: 0;
+  background: linear-gradient(180deg, #a8b89a 0%, #a8b89a 70%, rgba(168,184,154,0.85) 100%);
+  z-index: 2;
+}
+
+.sms-stream {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 0;
+}
+
+.sms-bubble {
+  padding: 3px 5px;
+  border: 1px solid rgba(26,31,10,0.35);
+  border-radius: 3px;
+  background: rgba(26,31,10,0.05);
+}
+
+.sms-bubble.active {
+  background: rgba(26,31,10,0.18);
+  border-color: #1a1f0a;
+}
+
+.sms-meta {
+  font-size: 8px;
+  font-weight: bold;
+  opacity: 0.7;
+  margin-bottom: 2px;
+  letter-spacing: 0.3px;
+}
+
+.sms-text {
+  font-size: 11px;
+  line-height: 1.35;
+  word-wrap: break-word;
 }
 
 .icon-grid {
