@@ -6,12 +6,12 @@
 
   // === State ===
   const state = {
-    view: 'sms-sent',
+    view: 'submenu',
     menuIndex: 0,
     submenuIndex: 0,
     listIndex: 0,
     detailIndex: 0,
-    currentMenu: null,
+    currentMenu: 'messages',
     input: '',
     smsText: '',
     smsRecipient: '',
@@ -49,9 +49,9 @@
         { from: 'gelöscht', text: '', time: '', read: true, deleted: true }
       ],
       sent: [
-        { to: 'Hidden Games', text: 'hey, ich will noch einen Job.', time: 'Mo 14:22' },
-        { to: 'Hidden Games', text: 'bin bereit, melde dich doch mal', time: 'Di 09:48' },
-        { to: 'Hidden Games', text: 'hallo? wieso wird sich da nicht zurück gemeldet. wie unhöflich. Ich weiß, dass du im KGV abhängst. Dort finde ich dich. Kenne mich aus', time: 'Mi 17:03' }
+        { to: 'unbekannt', text: 'hey, ich will noch einen Job.', time: 'Mo 14:22' },
+        { to: 'unbekannt', text: 'bin bereit, melde dich doch mal', time: 'Di 09:48' },
+        { to: 'unbekannt', text: 'hallo? wieso wird sich da nicht zurück gemeldet. wie unhöflich. Ich weiß, dass du im KGV abhängst. Dort finde ich dich. Kenne mich aus', time: 'Mi 17:03' }
       ]
     },
     settings: {
@@ -81,7 +81,6 @@
 
   const SUBMENUS = {
     messages: [
-      { id: 'sms-new',     label: 'Neue Nachricht' },
       { id: 'sms-inbox',   label: 'Empfangene Nachrichten' },
       { id: 'sms-sent',    label: 'Gesendete Nachrichten' }
     ],
@@ -226,7 +225,7 @@
     }
     screenBody.innerHTML = html;
     softLeft.textContent = 'OK';
-    softRight.textContent = 'Zurück';
+    softRight.textContent = '';
   }
 
   // --- Messages ---
@@ -658,8 +657,7 @@
       if (key === 'up') { state.submenuIndex = (state.submenuIndex - 1 + sub.length) % sub.length; return render(); }
       if (key === 'down') { state.submenuIndex = (state.submenuIndex + 1) % sub.length; return render(); }
       if (key === 'soft-left' || key === 'call') return selectSubmenuItem();
-      if (key === 'soft-right') { state.view = 'menu'; return render(); }
-      if (key === 'end') return goIdle();
+      // Nachrichten-Menü ist die oberste Ebene: kein Zurück ins Hauptmenü / Ruhezustand
       return;
     }
 
